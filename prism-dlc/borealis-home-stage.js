@@ -233,7 +233,9 @@ const orbLost=()=>Boolean(!eo||!ui.oc||!ui.wc||glLost()||(oRdy&&!eo.isReady?.())
 const mkOrbCvs=(hid)=>{ui.oc=mk('canvas','ag-br-home-orb-canvas',{id:'orb','aria-label':'Borealis 3D Velvet Orb'});ui.oc.addEventListener?.('pointerdown',()=>pTy(1.02),PAS);ui.wc=mk('canvas','ag-br-home-whip-canvas');if(hid){hideCv(ui.oc);hideCv(ui.wc);}};
 const fbPx=(rel)=>`data:image/png;base64,${String(rel).includes('normal')?'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNoaPj/HwAGggL/s75RMwAAAABJRU5ErkJggg==':'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNoaGj4DwAFhAKAjM1mJgAAAABJRU5ErkJggg=='}`;
 const deferIdle=(g0,ms,fn)=>after(()=>{if(!aG(g0))return;const go=()=>{if(aG(g0))fn();};if(isFn(root.requestIdleCallback))root.requestIdleCallback(go,{timeout:140});else go();},ms);
+const HOME_3D_DISABLED = true;
 const bE=(g0,spec,rec)=>{
+if(HOME_3D_DISABLED)return;
 const rF=()=>{if(aG(g0)&&!ef){iFl(cS()||spec,isRailExp());sL(false,susp);}};
 const rO=()=>{if(aG(g0)&&(rec?orbLost():!eo)){mOb(cS()||spec,rec);wOb(g0);}};
 const rP=()=>{if(aG(g0)&&!ep){iPr(cS()||spec);sL(true,susp);}};
@@ -252,9 +254,10 @@ const s2=()=>{wR2=0;if(!ok())return;if(eo){eo.setSuspended?.(false);setM('idle')
 wR1=nF(()=>{wR1=0;if(!ok())return;if(ef){ef.setSuspended?.(false);showCv(ui.bg);showCv(ui.sg);}pushRed();ecl?.sync?.(false);elv?.syncMotion?.();eth?.setSuspended?.(false);sL(false);wR2=nF(s2);});
 };
 const wBg=(cv)=>{if(!cv||cv._agBrPodW||!isFn(cv.getContext))return;const og=cv.getContext.bind(cv);cv._agBrPodW=1;cv.getContext=function(tp,...a){const c=og(tp,...a);if(tp!=='2d'||!c||c._agBrPodC)return c;c._agBrPodC=1;let fl=0;const oR=isFn(c.fillRect)?c.fillRect.bind(c):null,oF=isFn(c.fill)?c.fill.bind(c):null;if(oR)c.fillRect=function(...x){fl=0;return oR(...x);};if(oF)c.fill=function(...x){fl+=1;if(fl===2&&st.polarity==='light'&&effPreset()==='deep_night'){const pc=cS()?.podiumColor;if(pc)c.fillStyle=pc;}return oF(...x);};return c;};};
-function iFl(spec,ro0){const fE=root.__agPrismBorealisFluidEngine;if(ef||!fE?.createFluidBackdrop||!ui.bg||!ui.sg)return;try{wBg(ui.bg);ef=fE.createFluidBackdrop(ui.bg,ui.sg,spec.fluid,false,ro0,susp);ef?.setPodiumAnchorProvider?.(getPodium);ef?.setPalette?.(spec.fluid,true);ef?.setReducedMotion?.(red);ef?.setSuspended?.(susp);if(susp)p1(ef);else ef?.paintNow?.();showCv(ui.bg);showCv(ui.sg);}catch{ef=null;}}
-function iPr(spec){const pE=root.__agPrismBorealisProps3DEngine,hs=ht.PROP_HINTS||{};if(ep||!pE?.createProps3DStage||!ui.stage)return;if(!ui.pr||!ui.pr.parentElement){ui.pr=mk('canvas','ag-br-home-props-canvas');hideCv(ui.pr);ui.stage.insertBefore(ui.pr,ui.sg?.nextSibling||null);}else hideCv(ui.pr);try{const lb=(q)=>q?.label||'陶瓷雕塑';ep=pE.createProps3DStage({canvas:ui.pr,stageEl:ui.stage,initialEnv:spec.propsEnv,getOrbCircle:gOC,initialSuspended:susp,interactiveUiSelector:ht.PROPS_UI_SEL,onDragLook(cx,cy,q){sGz('drag',cx,cy);ef?.setSculptureProximity?.(cx,cy);if(cx!=null&&q)setSub(`极光球正盯着手中 360° 翻滚的「${lb(q)}」，松手感受失重流体阻尼！`,0);else rSub();},onSculptureHover(q){sa(ui.hh,'data-prop-hover',!!q);if(q){setSub(`${lb(q)} · ${hs[q.id]||q.hint||'轻弹失重自转 · 按住 360° 悬浮翻滚把玩'}`,0);if(u.fin(q.screenX)&&u.fin(q.screenY))sGz('hover',q.screenX,q.screenY);}else{sGz('hover',null,null);ef?.setSculptureProximity?.(null,null);rSub();}},onSculptureTap(q,x,y){yld();pTy(PROP_PITCH[q?.id]||1.06);eo?.glanceAt?.(x,y,760);ef?.triggerRadialPulse?.(x,y,.55);setSub(`「${lb(q)}」在失重空间里轻盈旋身，极光球正好奇地瞥向它`,3200);},onOrbGraze(cx,cy,q){pTy(1.32);eo?.triggerPropBump?.(cx,cy);setSub(`${lb(q)} 轻掠极光球安全圈，激起一缕清透张力丝带`,3400);}});ep?.setReducedMotion?.(red);ep?.setSafeLeftInset?.(0,true);if(susp)p1(ep);else ep?.paintNow?.();showCv(ui.pr);}catch{ep=null;}}
+function iFl(spec,ro0){if(HOME_3D_DISABLED)return;const fE=root.__agPrismBorealisFluidEngine;if(ef||!fE?.createFluidBackdrop||!ui.bg||!ui.sg)return;try{wBg(ui.bg);ef=fE.createFluidBackdrop(ui.bg,ui.sg,spec.fluid,false,ro0,susp);ef?.setPodiumAnchorProvider?.(getPodium);ef?.setPalette?.(spec.fluid,true);ef?.setReducedMotion?.(red);ef?.setSuspended?.(susp);if(susp)p1(ef);else ef?.paintNow?.();showCv(ui.bg);showCv(ui.sg);}catch{ef=null;}}
+function iPr(spec){if(HOME_3D_DISABLED)return;const pE=root.__agPrismBorealisProps3DEngine,hs=ht.PROP_HINTS||{};if(ep||!pE?.createProps3DStage||!ui.stage)return;if(!ui.pr||!ui.pr.parentElement){ui.pr=mk('canvas','ag-br-home-props-canvas');hideCv(ui.pr);ui.stage.insertBefore(ui.pr,ui.sg?.nextSibling||null);}else hideCv(ui.pr);try{const lb=(q)=>q?.label||'陶瓷雕塑';ep=pE.createProps3DStage({canvas:ui.pr,stageEl:ui.stage,initialEnv:spec.propsEnv,getOrbCircle:gOC,initialSuspended:susp,interactiveUiSelector:ht.PROPS_UI_SEL,onDragLook(cx,cy,q){sGz('drag',cx,cy);ef?.setSculptureProximity?.(cx,cy);if(cx!=null&&q)setSub(`极光球正盯着手中 360° 翻滚的「${lb(q)}」，松手感受失重流体阻尼！`,0);else rSub();},onSculptureHover(q){sa(ui.hh,'data-prop-hover',!!q);if(q){setSub(`${lb(q)} · ${hs[q.id]||q.hint||'轻弹失重自转 · 按住 360° 悬浮翻滚把玩'}`,0);if(u.fin(q.screenX)&&u.fin(q.screenY))sGz('hover',q.screenX,q.screenY);}else{sGz('hover',null,null);ef?.setSculptureProximity?.(null,null);rSub();}},onSculptureTap(q,x,y){yld();pTy(PROP_PITCH[q?.id]||1.06);eo?.glanceAt?.(x,y,760);ef?.triggerRadialPulse?.(x,y,.55);setSub(`「${lb(q)}」在失重空间里轻盈旋身，极光球正好奇地瞥向它`,3200);},onOrbGraze(cx,cy,q){pTy(1.32);eo?.triggerPropBump?.(cx,cy);setSub(`${lb(q)} 轻掠极光球安全圈，激起一缕清透张力丝带`,3400);}});ep?.setReducedMotion?.(red);ep?.setSafeLeftInset?.(0,true);if(susp)p1(ep);else ep?.paintNow?.();showCv(ui.pr);}catch{ep=null;}}
 function mOb(spec,rec){
+if(HOME_3D_DISABLED)return;
 const oE=root.__agPrismBorealisOrbEngine;if(!oE?.createBorealisOrbHost||!ui.oa)return;
 try{eo?.destroy?.();}catch{}eo=null;oRdy=false;
 if(rec||!ui.oc||!ui.wc||glLost()){ui.oc?.remove?.();ui.wc?.remove?.();mkOrbCvs(true);addAll(ui.oa,[ui.oc,ui.wc]);}else{hideCv(ui.oc);hideCv(ui.wc);}
@@ -291,6 +294,7 @@ ui.stage=mk('section','ag-br-home-stage-layer',{'data-testid':'borealis-home-sta
 ui.pop=mk('section','ag-br-home-pop-layer',{'data-testid':'borealis-home-pop-layer'});
 ui.bg=mk('canvas','ag-br-home-bg-canvas',{id:'fluidBgCanvas'});
 ui.sg=mk('canvas','ag-br-home-surge-canvas');ui.pr=mk('canvas','ag-br-home-props-canvas');hideCv(ui.pr);
+if(HOME_3D_DISABLED){hideCv(ui.bg);hideCv(ui.sg);}
 addAll(ui.stage,[ui.bg,ui.sg,ui.pr]);
 const rd=()=>red,sp=()=>susp;
 ejl=ht.createHomeRailJellyController?.(doc,{getStage:()=>ui.stage,isReduced:rd,isSuspended:sp,onSettled(){sL(false);}})||null;
@@ -300,6 +304,7 @@ const tEl=mk('h1','ag-br-home-title',{'aria-label':'Make it real'}),hLv=mods.hom
 epi=hLv?.createLivingTitleController?.(doc,tEl,tOpt)||hh.createWingPianoController?.(doc,tEl,tOpt)||null;
 elv=hLv?.createHomeLivingController?.(doc,{getPreset:effPreset,getOrbC:gOC,isBusy:()=>!!(cFoc||popA()||navOut),isFocused:()=>cFoc,isSuspended:sp,isReduced:rd,setGaze:sGz,getOrb:()=>eo,setSub,getTitleCtrl:()=>epi,sendSel:ht.SEND_SEL})||null;
 ui.os=mk('span','ag-br-home-orb-slot',{'data-testid':'borealis-home-orb'});
+if(HOME_3D_DISABLED&&ui.os?.style)ui.os.style.display='none';
 mkOrbCvs(true);
 ui.or=mk('button','ag-br-orb-reset-btn',{type:'button','data-visible':'false','aria-label':'Reset orb orientation'},'↺ 回正');
 bM(ui.or,5);
@@ -411,7 +416,7 @@ wasAct=true;root.__agPrismBorealisLastHomeActiveAt=nM();
 }
 function setReducedMotion(f){eRd=!!f;pushRed();if(red){stopAnims();epi?.snapRest?.();surg()?.clear?.();}}
 function setSuspended(f){eSu=!!f;aSu(!!f);}
-const warmV=(n)=>{const b=root.__agPrismBorealisAssetBridge;if(!b?.loadAssetObjectUrl)return n<2&&aA(()=>warmV(n+1),600);for(const f of['velvet_micro_pile_2k.webp','velvet_micro_normal_2k.webp']){try{Promise.resolve(b.loadAssetObjectUrl(f,'borealis')).catch(()=>!n&&aA(()=>warmV(1),800));}catch{}}};
+const warmV=(n)=>{if(HOME_3D_DISABLED)return;const b=root.__agPrismBorealisAssetBridge;if(!b?.loadAssetObjectUrl)return n<2&&aA(()=>warmV(n+1),600);for(const f of['velvet_micro_pile_2k.webp','velvet_micro_normal_2k.webp']){try{Promise.resolve(b.loadAssetObjectUrl(f,'borealis')).catch(()=>!n&&aA(()=>warmV(1),800));}catch{}}};
 aA(()=>warmV(0),450);
 return{
 syncVisibility,syncStudio,setPreset,setPolarity,setReducedMotion,setSuspended,

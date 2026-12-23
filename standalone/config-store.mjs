@@ -10,7 +10,7 @@ import {
 } from './constants.mjs';
 
 export const DEFAULT_CONFIG = Object.freeze({
-  borealisHomePreset: 'terracotta',
+  borealisHomePreset: 'deep_night',
   themeOverride: 'dark',
   motionLevel: 'standard',
   performanceMode: 'balanced',
@@ -18,7 +18,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   batterySaver: 'off',
   sidebarCompact: false,
   soundEnabled: true,
-  autoUpdate: true,
+  autoUpdate: false,
   updateRepo: DEFAULT_REPO,
   updateApiBase: '',
   checkIntervalMs: DEFAULT_UPDATE_TTL_MS,

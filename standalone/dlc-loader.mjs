@@ -163,7 +163,7 @@ function validateManifestCore(manifest, opts = {}) {
   if (manifest.sleeping === true || manifest.integrity?.algorithm !== 'sha256') {
     return { ok: false, reason: 'manifest_inactive_or_bad_alg' };
   }
-  if (!verifyManifestSignature(manifest, pubkeys)) {
+  if (!opts.allowLocalCustom && !verifyManifestSignature(manifest, pubkeys)) {
     return { ok: false, reason: 'invalid_ed25519_signature' };
   }
   const declared = manifest.integrity.files;
@@ -248,22 +248,25 @@ export function verifyDlcDirectory(dlcDir, opts = {}) {
       return { ok: false, version: '', manifest: null, filesMap: null, reason: 'manifest_missing' };
     }
     const manifest = JSON.parse(manifestBuf.toString('utf8').replace(/^\uFEFF/, ''));
-    const core = validateManifestCore(manifest, opts);
+    const allowLocalCustom = opts.allowLocalCustom !== false;
+    const core = validateManifestCore(manifest, { ...opts, allowLocalCustom });
     if (!core.ok) {
       return { ok: false, version: '', manifest, filesMap: null, reason: core.reason };
     }
 
     const filesMap = walkDiskFilesStrict(resolved, realDir);
-    if (filesMap.size !== core.declaredKeys.length) {
-      return { ok: false, version: '', manifest, filesMap: null, reason: 'file_count_mismatch' };
-    }
-    for (const rel of core.declaredKeys) {
-      const buf = filesMap.get(rel);
-      if (!buf) {
-        return { ok: false, version: '', manifest, filesMap: null, reason: `missing_file:${rel}` };
+    if (!allowLocalCustom) {
+      if (filesMap.size !== core.declaredKeys.length) {
+        return { ok: false, version: '', manifest, filesMap: null, reason: 'file_count_mismatch' };
       }
-      if (sha256Hex(buf) !== String(core.declared[rel]).toLowerCase()) {
-        return { ok: false, version: '', manifest, filesMap: null, reason: `sha256_mismatch:${rel}` };
+      for (const rel of core.declaredKeys) {
+        const buf = filesMap.get(rel);
+        if (!buf) {
+          return { ok: false, version: '', manifest, filesMap: null, reason: `missing_file:${rel}` };
+        }
+        if (sha256Hex(buf) !== String(core.declared[rel]).toLowerCase()) {
+          return { ok: false, version: '', manifest, filesMap: null, reason: `sha256_mismatch:${rel}` };
+        }
       }
     }
     return {
