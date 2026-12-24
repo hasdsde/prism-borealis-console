@@ -1,5 +1,61 @@
 # Changelog
 
+## [v0.2.2] - 2026-12-23
+
+### English Summary
+
+**Visual Polish & Community Documentation**
+- **Ceramic Quota Reference Tick Adaptation (`.pv-qmark`)**: Added Borealis ceramic visual styling for expected-remaining quota reference ticks rendered inside `#context-card .pv-qrow .pv-qbar` (no calculation logic bundled in Borealis). Fixed track clipping by changing `.pv-qbar` to `overflow: visible !important` (keeping `.pv-qs` pill corners rounded at `999px`), replaced the blurry drop shadow with a crisp zero-blur ceramic seam ring (`box-shadow: 0 0 0 1.25px`), and tuned 3-state palette accents across all 4×2 studios (`on_track` primary ink, `slow` calm secondary ink, `fast` amber/coral with warn-bar collision avoidance).
+- **Community Contributor Infrastructure**: Added bilingual [`docs/CONTRIBUTORS.md`](./docs/CONTRIBUTORS.md) and [`CONTRIBUTING.md`](./CONTRIBUTING.md), and linked contributor credits from `README.md` and `README.zh-CN.md` (covering per-file `40,960 B` budgets, pure ASCII CSS / `0 :has(` rules, and how Ed25519 V2 re-signing preserves original Git `Author` attribution).
+
+**Community Issue & PR Fixes**
+- `#17` (PR `#20`, thanks to `@ChenYueC`): Excluded `[role="switch"]` from the higher-specificity `.bg-primary` primary-button rule so checked Settings switches preserve their `var(--b-ac)` accent track, and reset `translate: none !important` on switch thumbs so Tailwind v4's `translate-x-[24px]` no longer stacks additively with `transform: translate3d(...)`.
+- `#18` (PR `#20`, thanks to `@ChenYueC`): Added `usage: 'bolt'` to `NAV_SCREENS` for the Antigravity `v2.43.0` Settings sidebar `Usage` item, and zeroed `.ag-br-kit-lead { margin-right: 0 !important }` inside Settings navigation so icon spacing no longer doubles alongside `gap: 10px !important`.
+- `#19` (PR `#20`, thanks to `@ChenYueC`): Excluded `[data-testid="media-modal"]` from opaque `div[role="dialog"]` card-surface rules so fullscreen image previews stay transparent over the backdrop, and excluded `[data-closed]` from `BR_POP` dialog/backdrop rules so lazy stylesheet reclamation never aborts Base UI's close transition mid-flight.
+
+---
+
+### 中文更新摘要
+
+**视觉打磨与社区基建**
+- **配额参考刻度线（`.pv-qmark`）素烧视觉适配**：针对 `#context-card .pv-qrow .pv-qbar` 内渲染的配额应余参考刻度线补齐 Borealis 素烧前端样式（Borealis 本身不内置计算逻辑）。将 `.pv-qbar` 从 `overflow: hidden` 改为 `overflow: visible !important` 解除上下 `2px` 刻针裁切（`.pv-qs` 保持 `999px` 圆角不漏方角），用零模糊硬边陶瓷切缝环（`box-shadow: 0 0 0 1.25px`）替代原版模糊黑影，并按深浅双极 × 4 画室校齐三态配色（`on_track` 主墨、`slow` 沉静次墨、`fast` 柔琥珀/珊瑚且随暖陶画室与告警条自动避色防撞）。
+- **社区贡献者运营基建**：新增中英双语 [`docs/CONTRIBUTORS.md`](./docs/CONTRIBUTORS.md) 与 [`CONTRIBUTING.md`](./CONTRIBUTING.md)，并在 `README.md` / `README.zh-CN.md` 顶部与底部补齐贡献者致谢区（明确 `40,960 B` 单文件预算、纯 ASCII CSS / `0 :has(` 规范及保留原作者 Git `Author` 署名的 V2 重签流程）。
+
+**社区 Issue 与 PR 修复**
+- `#17`（PR `#20`，感谢 `@ChenYueC`）：主按钮规则 `.bg-primary` 排除 `[role="switch"]`，恢复开启态开关的 `var(--b-ac)` 强调色轨道；滑块补齐 `translate: none !important`，消除 Tailwind v4 `translate-x-[24px]` 与 `transform: translate3d(...)` 叠加导致白色滑块飞出右侧的问题。
+- `#18`（PR `#20`，感谢 `@ChenYueC`）：在 `NAV_SCREENS` 补录 Antigravity `v2.43.0` 设置侧栏新增的 `usage: 'bolt'` 图标映射，并将设置侧栏内 `.ag-br-kit-lead` 的 `margin-right` 归零，消除与按钮 `gap: 10px !important` 叠加造成的双倍间距错位。
+- `#19`（PR `#20`，感谢 `@ChenYueC`）：常驻表与 `BR_POP` 表的 `div[role="dialog"]` 规则排除 `[data-testid="media-modal"]`，恢复全屏图片预览透明底；`BR_POP` 弹窗与遮罩规则补排 `[data-closed]`，防止懒回收中途掐断 Base UI 退场动画导致二次打开无法关闭。
+
+## [v0.2.1] - 2026-12-23
+
+### English Summary
+
+**Fixes & Polish**
+- **Seamless 5h Quota Wave Animation**: Replaced the mismatched `60`-unit period and compressed trailing segment in the Home quota popover's 5h wavy progress SVG (`borealis-fluid-stage.bundle.js`) with exact `2 × 80`-unit periodic cubic Bezier curves (`crest` and `sheen`, `viewBox="0 0 160 20"`), eliminating the abrupt phase jump and trailing distortion on every loop.
+- **Maximized Side-Panel Header Clickability**: Cleared overlaid `[data-main-content-header]` `app-region: drag` rules under `[data-split-overlaid="true"]` and explicitly set `no-drag` on side-panel tab controls so maximized side-panel tabs stay reliably clickable in both standalone mode and paired environments (preserving non-maximized header drag zones).
+
+**Community Issue & PR Fixes**
+- `#10` (PR `#14`, thanks to `@lxd1313`): Protected navigation links (`<a>`, `[href]`, `role="link"`) from being misclassified as status icons when conversation titles contain approval/waiting keywords, stripped redundant matching `aria-label`/`title` text, prevented `<svg>` parent promotion onto anchors, and safely restored hidden status nodes on idle while keeping settings button icons protected.
+- `#11` (PR `#15`, thanks to `@lxd1313`): Excluded `.agy-live-dock-slot` and `[data-testid="live-docked"]` from inline-pill rules and scoped the `30px` height lock on `[data-testid="voice-live-pill"]` to idle states only (`height: auto; min-height: 30px` while recording, paused, or transcribing) so multi-line live captions no longer cover controls.
+- `#12` (PR `#15`, thanks to `@lxd1313`): Unmounted `#ag-br-qs-popover` from `document.body` upon close (after exit transition) and destroy before disabling its stylesheet, preventing an invisible/unstyled `role="dialog"` from blocking built-in side-panel browser clicks.
+- `#13` (PR `#15`, thanks to `@lxd1313`): Excluded `[data-closed]` from `AUX_LIVE_SEL`, added a standalone `[data-closed]` hidden/no-pointer-events rule outside `:not([data-closed])` for `.aux-drawer-popup` and `.aux-drawer-backdrop`, and extended browser-hole passthrough to `[data-has-browser-hole="true"]` while disabling `[data-bh-spb]` transitions.
+- `#16`: Moved all 6 native Home onboarding/tip/card-deck selectors into the always-on Home hide rule and guarded the direct-child flex rule so native prompts never overlap Borealis inspiration pills on idle Home views (while keeping DOM text intact for capsule extraction).
+
+---
+
+### 中文更新摘要
+
+**修复与打磨**
+- **首页 5h 配额流体波浪无缝循环**：将 Home 配额弹窗「大 5h」流体波浪进度条 SVG（`borealis-fluid-stage.bundle.js`）中原先周期不闭合且末尾截断的路径重写为严格的 `2 × 80` 整周期三次贝塞尔曲线（`crest` 与 `sheen`，`viewBox="0 0 160 20"`），彻底消除循环衔接处的相位硬跳变与歪尾变形。
+- **侧栏全屏最大化顶栏标签可点击**：在 `[data-split-overlaid="true"]` 下清除被覆盖主标题栏 `[data-main-content-header]` 的 `app-region: drag`，并为侧栏标签栏显式设置 `no-drag`，确保独立运行与联动模式下最大化后的顶部标签稳定可点（不影响非最大化顶栏与专用拖拽留白）。
+
+**社区 Issue 与 PR 修复**
+- `#10`（PR `#14`，感谢 `@lxd1313`）：保护侧栏导航链接（`<a>`、`[href]`、`role="link"`），避免会话标题含「确认 / 等待 / 审批」等关键词时整行被误判为状态图标并隐藏；忽略与文本内容相同的冗余 `aria-label`/`title`，阻止 `<svg>` 向上提升误藏锚点，并在空闲释放时安全恢复被隐藏节点（保留设置按钮图标保护）。
+- `#11`（PR `#15`，感谢 `@lxd1313`）：将 `.agy-live-dock-slot` 与 `[data-testid="live-docked"]` 移出内联胶囊样式规则，并仅在空闲态锁定 `[data-testid="voice-live-pill"]` 为 `30px` 高（录音/暂停/转写态解锁 `height: auto; min-height: 30px`），解决多行实时字幕覆盖控制按钮导致无法点击的问题。
+- `#12`（PR `#15`，感谢 `@lxd1313`）：快捷设置弹窗（`#ag-br-qs-popover`）关闭完成退出动画后及销毁时先从 `body` 彻底卸载再禁用样式表，杜绝残留隐藏/无样式 `role="dialog"` 阻断侧边栏内置浏览器点击。
+- `#13`（PR `#15`，感谢 `@lxd1313`）：`AUX_LIVE_SEL` 排除 `[data-closed]`，在 `:not([data-closed])` 之外补写独立的 `[data-closed]` 透明禁用点击规则，并将内置浏览器挖洞透传扩展到 `[data-has-browser-hole="true"]` 且关闭 `[data-bh-spb]` 过渡动画。
+- `#16`：将 6 组原生主页提示条 / 引导卡片 / 卡组选择器移入常态主页隐藏规则并补齐直系子级排除防护，解决常态主页（未开配额弹窗）下原生提示与 Borealis 灵感胶囊重叠（同时保留 DOM 文本供灵感胶囊提取）。
+
 ## [v0.2.0] - 2026-12-22
 
 ### English Summary
